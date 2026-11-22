@@ -1,0 +1,574 @@
+\documentclass[a4paper]{article}
+
+% \usepackage[default]{fontsetup}
+
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumerate}
+\usepackage{tikz}
+
+\usetikzlibrary{automata,positioning}
+
+%
+% Basic Document Settings
+%  
+
+\topmargin=-0.2in
+\evensidemargin=0in
+\oddsidemargin=0in
+\textwidth=6.5in
+\textheight=9.5in
+\headsep=0.25in
+
+\linespread{1.1}
+
+\pagestyle{fancy}
+\lhead{\hmwkAuthorName}
+\chead{\hmwkClass : \hmwkTitle}
+\rhead{\firstxmark}
+\lfoot{\lastxmark}
+\cfoot{\thepage}
+
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+
+\setlength\parindent{0pt}
+
+%
+% Create Problem Sections
+%
+
+\newcommand{\enterProblemHeader}[1]{
+    \nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+}
+
+\newcommand{\exitProblemHeader}[1]{
+    \nobreak\extramarks{Problem \arabic{#1} (continued)}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
+    \stepcounter{#1}
+    \nobreak\extramarks{Problem \arabic{#1}}{}\nobreak{}
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+
+\setcounter{secnumdepth}{0}
+\newcounter{partCounter}
+\newcounter{homeworkProblemCounter}
+\setcounter{homeworkProblemCounter}{1}
+\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+
+%
+% Homework Problem Environment
+%
+% This environment takes an optional argument. When given, it will adjust the
+% problem counter. This is useful for when the problems given for your
+% assignment aren't sequential. See the last 3 problems of this template for an
+% example.
+%
+
+\newenvironment{homeworkProblem}[2][-1]{%
+    \ifnum#1>0\relax
+        \setcounter{homeworkProblemCounter}{#1}
+    \fi
+    \section{Problem \arabic{homeworkProblemCounter} (#2 points)}
+    \setcounter{partCounter}{1}
+    \enterProblemHeader{homeworkProblemCounter}
+}{%
+    \exitProblemHeader{homeworkProblemCounter}
+}
+
+%
+% Homework Details
+%   - Title
+%   - Class
+%   - Due date
+%   - Name
+%   - Student ID
+
+\newcommand{\hmwkTitle}{Homework\ \#08}
+\newcommand{\hmwkClass}{Probability \& Statistics for EECS}
+\newcommand{\hmwkDueDate}{2026-11-22}
+\newcommand{\hmwkAuthorName}{}
+\newcommand{\hmwkAuthorID}{}
+
+
+%
+% Title Page
+%
+
+\title{
+    \vspace{2in}
+    \textmd{\textbf{\hmwkClass:\\  \hmwkTitle}}\\
+    \normalsize\vspace{0.1in}\small{Due\ on\ \hmwkDueDate\ at 23:59}\\
+	\vspace{4in}
+}
+
+\author{
+	Name: \textbf{\hmwkAuthorName} \\
+	Student ID: \hmwkAuthorID}
+\date{}
+
+\renewcommand{\part}[1]{\textbf{\large Part \Alph{partCounter}}\stepcounter{partCounter}\\}
+
+%
+% Various Helper Commands
+%
+
+% Useful for algorithms
+\newcommand{\alg}[1]{\textsc{\bfseries \footnotesize #1}}
+% For derivatives
+\newcommand{\deriv}[1]{\frac{\mathrm{d}}{\mathrm{d}x} (#1)}
+% For partial derivatives
+\newcommand{\pderiv}[2]{\frac{\partial}{\partial #1} (#2)}
+% Integral dx
+\newcommand{\dx}{\mathrm{d}x}
+% Alias for the Solution section header
+\newcommand{\solution}{\textbf{\large Solution}}
+% Probability commands: Expectation, Variance, Covariance, Bias
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Bias}{\mathrm{Bias}}
+
+\begin{document}
+
+
+% \maketitle
+% \thispagestyle{empty}
+% \pagebreak
+
+\date{
+Due on Nov. 22, 2026, 23:59 UTC+8}
+\title{SI 140A.02  Probability \& Statistics for EECS, Fall 2026 \\
+Homework 8}
+\maketitle
+Read all the instructions below carefully before you start working on the assignment, and before you make a submission.
+\begin{itemize}
+    \item Submit your homework as a single PDF file.
+Written solutions to Problems 1, 2, 4, 5, and 6 must be
+prepared using \textbf{LaTeX}. For Problem 3, complete the
+provided Jupyter notebook and export it to PDF.
+Submissions that do not follow these format requirements
+will receive no credit.
+    \item You are required to write down all the major steps towards making your conclusions; otherwise you may obtain limited points of the problem.
+    \item Write your homework in English; otherwise you will get no points of this homework.
+    \item Any form of plagiarism will lead to $0$ point of this homework. 
+\end{itemize}
+
+\newpage
+\begin{homeworkProblem}{10}
+
+Let $X_1,X_2,X_3,X_4$ be independent and identically distributed
+continuous random variables. Their distribution is unspecified.
+Prove that
+\[
+\Pr(X_1<X_2,\ X_3<X_2,\ X_3<X_4)=\frac{5}{24}.
+\]
+
+\textbf{Solution:}
+
+Since $X_1,X_2,X_3,X_4$ are independent and identically
+distributed continuous random variables, the probability of
+any two variables being equal is zero.
+
+By symmetry, all $4!=24$ possible strict orderings of the
+four random variables are equally likely. Hence, each ordering
+has probability
+\[
+\frac{1}{4!}=\frac{1}{24}.
+\]
+
+The required conditions are
+\[
+X_1<X_2,\qquad X_3<X_2,\qquad X_3<X_4.
+\]
+
+There are exactly five orderings satisfying these conditions:
+\[
+\begin{aligned}
+&X_1<X_3<X_2<X_4,\\
+&X_1<X_3<X_4<X_2,\\
+&X_3<X_1<X_2<X_4,\\
+&X_3<X_1<X_4<X_2,\\
+&X_3<X_4<X_1<X_2.
+\end{aligned}
+\]
+
+Since these five orderings are mutually exclusive and each
+has probability $1/24$, we obtain
+\[
+\boxed{
+\Pr(X_1<X_2,\ X_3<X_2,\ X_3<X_4)
+=\frac{5}{4!}
+=\frac{5}{24}.
+}
+\]
+
+\end{homeworkProblem}
+
+
+\newpage
+\begin{homeworkProblem}{15}
+Let $U_1,\ldots,U_n$ be independent $\operatorname{Unif}(0,1)$
+random variables, where $n\ge1$. Define
+\[
+D=\min_{1\le i\le n}\left|U_i-\frac14\right|.
+\]
+
+\begin{enumerate}
+\item[(a)] Find $\Pr(D>t)$ for every real $t$.
+\item[(b)] Find $\mathbb E[D]$ without leaving any unevaluated integrals.
+\end{enumerate}
+
+\textbf{Solution.}
+
+\begin{enumerate}
+\item[(a)]
+By independence,
+\[
+\begin{aligned}
+\Pr(D>t)
+&=\Pr\left(\bigcap_{i=1}^{n}
+\left\{\left|U_i-\frac14\right|>t\right\}\right)\\
+&=\prod_{i=1}^{n}
+\Pr\left(\left|U_i-\frac14\right|>t\right)\\
+&=\left[\Pr\left(\left|U_1-\frac14\right|>t\right)\right]^n.
+\end{aligned}
+\]
+
+Since $U_1\sim\operatorname{Unif}(0,1)$,
+\[
+\Pr\left(\left|U_1-\frac14\right|>t\right)
+=
+\begin{cases}
+1, & t<0,\\
+1-2t, & 0\le t\le\frac14,\\
+\frac34-t, & \frac14<t<\frac34,\\
+0, & t\ge\frac34.
+\end{cases}
+\]
+
+Hence,
+\[
+\boxed{
+\Pr(D>t)=
+\begin{cases}
+1, & t<0,\\
+(1-2t)^n, & 0\le t\le\frac14,\\
+\left(\frac34-t\right)^n, & \frac14<t<\frac34,\\
+0, & t\ge\frac34.
+\end{cases}
+}
+\]
+
+\item[(b)]
+By the tail expectation formula,
+\[
+\begin{aligned}
+\mathbb E[D]
+&=\int_0^\infty\Pr(D>t)\,dt\\
+&=\int_0^{1/4}(1-2t)^n\,dt
++\int_{1/4}^{3/4}\left(\frac34-t\right)^n\,dt\\
+&=\left[-\frac{(1-2t)^{n+1}}{2(n+1)}\right]_0^{1/4}
+-\left[\frac{(\frac34-t)^{n+1}}{n+1}\right]_{1/4}^{3/4}\\
+&=\frac{1-(\frac12)^{n+1}}{2(n+1)}
++\frac{(\frac12)^{n+1}}{n+1}\\
+&=\boxed{\frac{1+2^{-(n+1)}}{2(n+1)}}.
+\end{aligned}
+\]
+
+\end{enumerate}
+\end{homeworkProblem}
+\newpage
+\begin{homeworkProblem}{15}
+Complete Problem 3 in the accompanying Jupyter notebook.
+The full problem statement, instructor-provided code, and
+spaces for your written answers and implementation are
+included in the notebook.
+
+Complete all required written and coding sections, including
+the derivations, algorithm descriptions, plots, numerical
+comparisons, and explanations.
+
+Export your completed notebook to PDF and include it as the
+solution to Problem 3 in your homework PDF.
+
+\medskip
+\noindent\textbf{Converting the notebook to PDF.}
+If you are unfamiliar with notebook-to-PDF conversion,
+a Python script for converting an \texttt{.ipynb} file
+to HTML will be provided. If you use PyCharm, you may follow these steps:
+\begin{enumerate}
+    \item Run all required code cells in your completed notebook
+and save the notebook. Make sure that all required outputs,
+plots, and written answers are visible before conversion.
+    \item Run the provided Python script to convert your
+    completed notebook to an HTML file.You need to open \texttt{export\_notebook.py} and replace
+\texttt{your\_notebook.ipynb} with the path to your completed
+notebook. Run the script using a Python environment with
+\texttt{nbconvert} installed.
+If needed, install it by running
+\texttt{python -m pip install nbconvert} in the terminal.
+    \item Right-click the generated HTML file and select
+    \textbf{Open with}, then choose a web browser.
+    \item In the browser, press \texttt{Ctrl+P}
+    (\texttt{Command+P} on macOS), select
+    \textbf{Save as PDF}, and save the file.
+    \item Check that the saved PDF includes all required
+    code, outputs, plots, and written answers, with no
+    content cut off.
+\end{enumerate}
+
+\noindent\textbf{Submission.}
+Use an online PDF merging tool 
+like ilovepdf : https://www.ilovepdf.com to combine the PDF of your
+written solutions and the PDF exported from your notebook
+into \textbf{one PDF file}. Arrange the solutions in problem
+order.
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}{20}
+Task A starts at time $0$ and requires
+$X\sim\operatorname{Expo}(\lambda)$ units of time to finish.
+Task B starts at a fixed time $a>0$ and requires
+$Y\sim\operatorname{Expo}(\mu)$ units of time after its own start
+to finish. Assume that $X$ and $Y$ are independent and
+$\lambda,\mu>0$. Let
+\[
+T=\min\{X,a+Y\}
+\]
+be the time at which the first task finishes.
+
+\begin{enumerate}
+\item[(a)] Find $\mathbb E[T]$.
+\item[(b)] Find the probability that task A finishes before task B.
+\end{enumerate}
+
+\textbf{Solution.}
+
+\begin{enumerate}
+\item[(a)]
+By independence,
+\[
+\begin{aligned}
+\Pr(T>t)
+&=\Pr(X>t,Y>t-a)\\
+&=\Pr(X>t)\Pr(Y>t-a)\\
+&=
+\begin{cases}
+1, & t<0,\\
+e^{-\lambda t}, & 0\le t<a,\\
+e^{-\lambda t-\mu(t-a)}, & t\ge a.
+\end{cases}
+\end{aligned}
+\]
+
+By the tail expectation formula,
+\[
+\begin{aligned}
+\mathbb E[T]
+&=\int_0^\infty \Pr(T>t)\,dt\\
+&=\int_0^a e^{-\lambda t}\,dt
++\int_a^\infty e^{-\lambda t-\mu(t-a)}\,dt\\
+&=\frac{1-e^{-\lambda a}}{\lambda}
++\frac{e^{-\lambda a}}{\lambda+\mu}.
+\end{aligned}
+\]
+
+Thus,
+\[
+\boxed{
+\mathbb E[T]
+=\frac{1}{\lambda}
+-\frac{\mu e^{-\lambda a}}
+{\lambda(\lambda+\mu)}
+}
+\]
+
+\item[(b)]
+\[
+\begin{aligned}
+\Pr(X<a+Y)
+&=\int_0^\infty
+\Pr(Y>x-a)f_X(x)\,dx\\
+&=\int_0^a\lambda e^{-\lambda x}\,dx
++\int_a^\infty
+\lambda e^{-\lambda x-\mu(x-a)}\,dx\\
+&=1-e^{-\lambda a}
++\frac{\lambda}{\lambda+\mu}e^{-\lambda a}\\
+&=\boxed{
+1-\frac{\mu}{\lambda+\mu}e^{-\lambda a}
+}.
+\end{aligned}
+\]
+
+\end{enumerate}
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}{20}
+Let $Z\sim N(0,1)$. Find the value of $a>0$ that maximizes
+\[
+\Pr(a<Z<2a),
+\]
+and express the maximum probability using the standard Normal
+CDF $\Phi$.
+
+\textbf{Solution.}
+
+Let
+\[
+g(a)=\Pr(a<Z<2a)=\Phi(2a)-\Phi(a).
+\]
+
+Since
+\[
+\Phi'(x)=\phi(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2},
+\]
+we have
+\[
+\begin{aligned}
+g'(a)
+&=2\phi(2a)-\phi(a)\\
+&=\frac{1}{\sqrt{2\pi}}
+\left(2e^{-2a^2}-e^{-a^2/2}\right)\\
+&=\frac{e^{-2a^2}}{\sqrt{2\pi}}
+\left(2-e^{3a^2/2}\right).
+\end{aligned}
+\]
+
+Setting $g'(a)=0$,
+\[
+\begin{aligned}
+e^{3a^2/2}&=2\\
+\frac32a^2&=\ln 2\\
+a^2&=\frac{2\ln 2}{3}.
+\end{aligned}
+\]
+
+Since $a>0$,
+\[
+\boxed{a^*=\sqrt{\frac{2\ln 2}{3}}}.
+\]
+
+Moreover,
+\[
+g'(a)
+\begin{cases}
+>0, & 0<a<a^*,\\
+=0, & a=a^*,\\
+<0, & a>a^*.
+\end{cases}
+\]
+
+Therefore, $a^*$ is the unique global maximizer, and
+\[
+\boxed{
+\max_{a>0}\Pr(a<Z<2a)
+=
+\Phi\left(\sqrt{\frac{8\ln 2}{3}}\right)
+-
+\Phi\left(\sqrt{\frac{2\ln 2}{3}}\right)
+}.
+\]
+
+\end{homeworkProblem}
+
+\newpage
+\begin{homeworkProblem}{20}
+
+Let $X_1,\ldots,X_{100}$ be independent and identically distributed
+random variables with
+\[
+\Pr(X_i=-2)=\Pr(X_i=1)=\Pr(X_i=4)=\frac13.
+\]
+Use the Central Limit Theorem with an appropriate continuity
+correction to approximate
+\[
+\Pr\left(90<\sum_{i=1}^{100}X_i<111\right).
+\]
+Explain how you determine the endpoints used in the continuity
+correction. You may express your answer using the standard Normal
+CDF $\Phi$.
+
+\textbf{Solution.}
+
+Let
+\[
+S=\sum_{i=1}^{100}X_i.
+\]
+
+We have
+\[
+\begin{aligned}
+\mathbb E[X_i]
+&=\frac{-2+1+4}{3}=1,\\
+\mathbb E[X_i^2]
+&=\frac{4+1+16}{3}=7,\\
+\operatorname{Var}(X_i)
+&=7-1^2=6.
+\end{aligned}
+\]
+
+By independence,
+\[
+\mathbb E[S]=100,\qquad
+\operatorname{Var}(S)=600.
+\]
+
+By the Central Limit Theorem,
+\[
+S\approx N(100,600).
+\]
+
+Since
+\[
+X_i\in\{-2,1,4\}
+=\{1+3k:k=-1,0,1\},
+\]
+we have
+\[
+S\in\{100+3k:k=-100,\ldots,100\}.
+\]
+
+Thus,
+\[
+\{90<S<111\}
+=\{S\in\{91,94,97,100,103,106,109\}\}.
+\]
+
+The lattice spacing is $3$. Hence, the continuity correction
+endpoints are
+\[
+\begin{aligned}
+L&=\frac{88+91}{2}=89.5,\\
+U&=\frac{109+112}{2}=110.5.
+\end{aligned}
+\]
+
+Therefore,
+\[
+\begin{aligned}
+\Pr(90<S<111)
+&=\Pr(91\le S\le109)\\
+&\approx
+\Phi\left(\frac{110.5-100}{\sqrt{600}}\right)
+-\Phi\left(\frac{89.5-100}{\sqrt{600}}\right)\\
+&=\Phi\left(\frac{10.5}{10\sqrt6}\right)
+-\Phi\left(-\frac{10.5}{10\sqrt6}\right)\\
+&=\boxed{2\Phi\left(\frac{21}{20\sqrt6}\right)-1}.
+\end{aligned}
+\]
+
+\end{homeworkProblem}
+\end{document}

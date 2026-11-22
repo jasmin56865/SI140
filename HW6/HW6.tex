@@ -1522,4 +1522,81 @@ $\operatorname{Geom}(p)$.
 \end{homeworkProblem}
 
 
+\newpage
+\begin{homeworkProblem}{15}
+Let $U_1,\ldots,U_n$ be independent $\operatorname{Unif}(0,1)$
+random variables, where $n\ge1$. Define
+\[
+D=\min_{1\le i\le n}\left|U_i-\frac14\right|.
+\]
+
+\begin{enumerate}
+\item[(a)] Find $\Pr(D>t)$ for every real $t$.
+\item[(b)] Find $\mathbb E[D]$ without leaving any unevaluated integrals.
+\end{enumerate}
+
+\textbf{Solution:}
+
+\begin{enumerate}
+\item[(a)]
+\[
+\begin{aligned}
+\Pr(D>t)
+&=\Pr\left(\bigcap_{i=1}^{n}
+\left\{\left|U_i-\frac14\right|>t\right\}\right)\\
+&=\prod_{i=1}^{n}
+\Pr\left(\left|U_i-\frac14\right|>t\right)\\
+&=\left[1-\Pr\left(
+\frac14-t\le U_1\le\frac14+t
+\right)\right]^n.
+\end{aligned}
+\]
+
+For $t\ge0$,
+\[
+\Pr\left(\frac14-t\le U_1\le\frac14+t\right)
+=
+\begin{cases}
+2t, & 0\le t<\frac14,\\
+\frac14+t, & \frac14\le t<\frac34,\\
+1, & t\ge\frac34.
+\end{cases}
+\]
+
+Thus,
+\[
+\boxed{
+\Pr(D>t)=
+\begin{cases}
+1, & t<0,\\
+(1-2t)^n, & 0\le t<\frac14,\\
+\left(\frac34-t\right)^n,
+& \frac14\le t<\frac34,\\
+0, & t\ge\frac34.
+\end{cases}
+}
+\]
+
+\item[(b)]
+Since $D\ge0$,
+\[
+\begin{aligned}
+\mathbb E[D]
+&=\int_0^\infty\Pr(D>t)\,dt\\
+&=\int_0^{1/4}(1-2t)^n\,dt
++\int_{1/4}^{3/4}\left(\frac34-t\right)^n\,dt\\
+&=\left[-\frac{(1-2t)^{n+1}}{2(n+1)}
+\right]_0^{1/4}
++\left[-\frac{(\frac34-t)^{n+1}}{n+1}
+\right]_{1/4}^{3/4}\\
+&=\frac{1-2^{-(n+1)}}{2(n+1)}
++\frac{2^{-(n+1)}}{n+1}\\
+&=\boxed{\frac{1+2^{-(n+1)}}{2(n+1)}}.
+\end{aligned}
+\]
+
+\end{enumerate}
+\end{homeworkProblem}
+
+
 \end{document}

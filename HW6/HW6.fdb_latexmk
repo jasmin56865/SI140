@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1793521107.01488 "/home/jasmin/latex/SI140/HW6/HW6.tex" "HW6.pdf" "HW6" 1793521107.56628 0
+["pdflatex"] 1795319548.96399 "/home/jasmin/latex/SI140/HW6/HW6.tex" "HW6.pdf" "HW6" 1795319549.59996 0
   "/etc/texmf/web2c/texmf.cnf" 1767974412.93893 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/jasmin/latex/SI140/HW6/HW6.tex" 1793521106.10657 28637 d3a736f3849bf4170fce21623fe61c8f ""
+  "/home/jasmin/latex/SI140/HW6/HW6.tex" 1795319547.99507 30063 958fbd33facfb0f303aaab114125d5d1 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -146,8 +146,8 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1767974429.84904 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1767974450 8212058 ce752653d50ba33c8414fb4e45e8baa9 ""
-  "HW6.aux" 1793521107.49257 505 dd8aee0dca2d05a89200f39cb2e46640 "pdflatex"
-  "HW6.tex" 1793521106.10657 28637 d3a736f3849bf4170fce21623fe61c8f ""
+  "HW6.aux" 1795319549.51184 600 0163184749524fba7da31e79e15c9cff "pdflatex"
+  "HW6.tex" 1795319547.99507 30063 958fbd33facfb0f303aaab114125d5d1 ""
   (generated)
   "HW6.aux"
   "HW6.log"
